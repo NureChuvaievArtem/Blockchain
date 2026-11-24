@@ -1,0 +1,196 @@
+{
+  "statistical_significance": {
+    "v1_logreg_vs_baseline": {
+      "delta_roc_auc_mean": 0.0888,
+      "delta_roc_auc_ci95": [
+        0.0836,
+        0.0939
+      ],
+      "p_value_roc": 0.002,
+      "delta_pr_auc_mean": 0.0883,
+      "delta_pr_auc_ci95": [
+        0.0805,
+        0.0956
+      ],
+      "p_value_pr": 0.002
+    },
+    "v2_lgbm_vs_baseline": {
+      "delta_roc_auc_mean": 0.078,
+      "delta_roc_auc_ci95": [
+        0.0711,
+        0.084
+      ],
+      "p_value_roc": 0.002,
+      "delta_pr_auc_mean": 0.0735,
+      "delta_pr_auc_ci95": [
+        0.0654,
+        0.081
+      ],
+      "p_value_pr": 0.002
+    },
+    "v1_logreg_vs_v2_lgbm": {
+      "delta_roc_auc_mean": 0.0108,
+      "delta_roc_auc_ci95": [
+        0.0072,
+        0.0146
+      ],
+      "p_value_roc": 0.002,
+      "delta_pr_auc_mean": 0.0148,
+      "delta_pr_auc_ci95": [
+        0.0099,
+        0.0202
+      ],
+      "p_value_pr": 0.002
+    }
+  },
+  "noise_robustness": [
+    {
+      "sigma": 0.0,
+      "v2_roc_mean": 0.7333,
+      "v2_roc_std": 0.0,
+      "v1_roc_mean": 0.7442,
+      "v1_roc_std": 0.0,
+      "v2_brier_mean": 0.0584,
+      "v1_brier_mean": 0.0597
+    },
+    {
+      "sigma": 0.25,
+      "v2_roc_mean": 0.7295,
+      "v2_roc_std": 0.0011,
+      "v1_roc_mean": 0.7422,
+      "v1_roc_std": 0.0005,
+      "v2_brier_mean": 0.0586,
+      "v1_brier_mean": 0.0599
+    },
+    {
+      "sigma": 0.5,
+      "v2_roc_mean": 0.7218,
+      "v2_roc_std": 0.0015,
+      "v1_roc_mean": 0.7367,
+      "v1_roc_std": 0.0009,
+      "v2_brier_mean": 0.0592,
+      "v1_brier_mean": 0.0606
+    },
+    {
+      "sigma": 1.0,
+      "v2_roc_mean": 0.7043,
+      "v2_roc_std": 0.0016,
+      "v1_roc_mean": 0.7186,
+      "v1_roc_std": 0.0016,
+      "v2_brier_mean": 0.0619,
+      "v1_brier_mean": 0.0633
+    },
+    {
+      "sigma": 2.0,
+      "v2_roc_mean": 0.6766,
+      "v2_roc_std": 0.0033,
+      "v1_roc_mean": 0.6741,
+      "v1_roc_std": 0.0024,
+      "v2_brier_mean": 0.0699,
+      "v1_brier_mean": 0.0753
+    }
+  ],
+  "missingness_robustness": [
+    {
+      "missing_rate": 0.0,
+      "v2_roc_mean": 0.7333,
+      "v2_roc_std": 0.0,
+      "v1_roc_mean": 0.7442,
+      "v1_roc_std": 0.0
+    },
+    {
+      "missing_rate": 0.1,
+      "v2_roc_mean": 0.7285,
+      "v2_roc_std": 0.001,
+      "v1_roc_mean": 0.7384,
+      "v1_roc_std": 0.0007
+    },
+    {
+      "missing_rate": 0.3,
+      "v2_roc_mean": 0.718,
+      "v2_roc_std": 0.0012,
+      "v1_roc_mean": 0.726,
+      "v1_roc_std": 0.0007
+    },
+    {
+      "missing_rate": 0.5,
+      "v2_roc_mean": 0.7067,
+      "v2_roc_std": 0.0013,
+      "v1_roc_mean": 0.7127,
+      "v1_roc_std": 0.0012
+    }
+  ],
+  "learning_curve": [
+    {
+      "fraction": 0.05,
+      "n_samples": 9448,
+      "lgbm_roc_mean": 0.7124,
+      "lgbm_roc_std": 0.001,
+      "logreg_roc_mean": 0.7373,
+      "logreg_roc_std": 0.0029
+    },
+    {
+      "fraction": 0.1,
+      "n_samples": 18897,
+      "lgbm_roc_mean": 0.7213,
+      "lgbm_roc_std": 0.0028,
+      "logreg_roc_mean": 0.7422,
+      "logreg_roc_std": 0.0028
+    },
+    {
+      "fraction": 0.25,
+      "n_samples": 47242,
+      "lgbm_roc_mean": 0.7265,
+      "lgbm_roc_std": 0.0036,
+      "logreg_roc_mean": 0.7422,
+      "logreg_roc_std": 0.0016
+    },
+    {
+      "fraction": 0.5,
+      "n_samples": 94485,
+      "lgbm_roc_mean": 0.7293,
+      "lgbm_roc_std": 0.0035,
+      "logreg_roc_mean": 0.7436,
+      "logreg_roc_std": 0.0008
+    },
+    {
+      "fraction": 0.75,
+      "n_samples": 141728,
+      "lgbm_roc_mean": 0.7304,
+      "lgbm_roc_std": 0.0022,
+      "logreg_roc_mean": 0.7441,
+      "logreg_roc_std": 0.0006
+    },
+    {
+      "fraction": 1.0,
+      "n_samples": 188971,
+      "lgbm_roc_mean": 0.7303,
+      "lgbm_roc_std": 0.0,
+      "logreg_roc_mean": 0.7442,
+      "logreg_roc_std": 0.0
+    }
+  ],
+  "model_versions_comparison": [
+    {
+      "version": "v1.0.0-logreg",
+      "roc_auc": 0.7442,
+      "pr_auc": 0.1942,
+      "brier": 0.0597,
+      "batch_infer_ms": 68.41
+    },
+    {
+      "version": "v2.0.0-lgbm",
+      "roc_auc": 0.7333,
+      "pr_auc": 0.1793,
+      "brier": 0.0584,
+      "batch_infer_ms": 319.15
+    }
+  ],
+  "adversarial_perturbation": {
+    "n_storm_flights": 200,
+    "mean_prob_original": 0.0649,
+    "mean_prob_after_spoof_unprotected": 0.0138,
+    "relative_premium_drop_pct": 78.79,
+    "mean_prob_with_server_weather_defense": 0.0651
+  }
+}

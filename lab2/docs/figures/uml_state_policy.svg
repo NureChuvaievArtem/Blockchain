@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="880" height="350" font-family="Arial, Helvetica, sans-serif">
+  <rect width="880" height="350" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <circle cx="40" cy="145" r="12" fill="#0f172a"/>
+  <g stroke="#1e293b" stroke-width="1.6">
+    <rect x="95" y="110" width="175" height="70" rx="10" fill="#e0f2fe"/>
+    <rect x="345" y="230" width="175" height="70" rx="10" fill="#fee2e2"/>
+    <rect x="615" y="45" width="195" height="70" rx="10" fill="#dcfce7"/>
+    <rect x="615" y="165" width="195" height="70" rx="10" fill="#f1f5f9"/>
+  </g>
+  <g font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">
+    <text x="182" y="138">Active</text>
+    <text x="182" y="156" font-size="10.5" font-weight="normal">Оплачено через EIP-712,</text>
+    <text x="182" y="170" font-size="10.5" font-weight="normal">резерв у пулі заблоковано</text>
+
+    <text x="432" y="258">Disputed</text>
+    <text x="432" y="276" font-size="10.5" font-weight="normal">Відкрито спір із заставою</text>
+    <text x="432" y="290" font-size="10.5" font-weight="normal">та доказами в IPFS</text>
+
+    <text x="712" y="73">PaidOut</text>
+    <text x="712" y="91" font-size="10.5" font-weight="normal">delay &gt;= 60 хв;</text>
+    <text x="712" y="105" font-size="10.5" font-weight="normal">нараховано в pendingPayouts</text>
+
+    <text x="712" y="193">Expired</text>
+    <text x="712" y="211" font-size="10.5" font-weight="normal">Рейс вчасно (&lt; 60 хв);</text>
+    <text x="712" y="225" font-size="10.5" font-weight="normal">резерв у пулі розблоковано</text>
+  </g>
+
+  <g stroke="#1e293b" stroke-width="1.5" fill="none" marker-end="url(#arr)">
+    <line x1="52" y1="145" x2="95" y2="145"/>
+    <path d="M 270 130 L 615 80"/>
+    <path d="M 270 155 L 615 195"/>
+    <path d="M 182 180 L 182 265 L 345 265"/>
+    <path d="M 520 250 L 615 100"/>
+    <path d="M 520 270 L 615 210"/>
+  </g>
+  <g font-size="10.5" fill="#334155">
+    <text x="435" y="92" text-anchor="middle">settlePolicy() [delayed]</text>
+    <text x="445" y="168" text-anchor="middle">settlePolicy() [on-time]</text>
+    <text x="262" y="255" text-anchor="middle">markDisputed()</text>
+    <text x="545" y="145" text-anchor="middle">resolveDispute(true) -&gt; settlePolicy()</text>
+    <text x="580" y="255" text-anchor="middle">resolveDispute(false)</text>
+  </g>
+</svg>

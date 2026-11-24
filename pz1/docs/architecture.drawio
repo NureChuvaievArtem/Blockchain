@@ -1,0 +1,70 @@
+<mxfile host="Electron" agent="Antigravity" version="24.0.0">
+  <diagram id="architecture" name="Architecture">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="583" math="0" shadow="0" background="#ffffff" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="cli" value="&lt;b&gt;cli.py&lt;/b&gt;&lt;br&gt;CLI-клієнт (REST)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="node" value="&lt;b&gt;node.py (FastAPI)&lt;/b&gt;&lt;br&gt;REST API, Gossip, Sync, SPV" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="280" y="40" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="peers" value="&lt;b&gt;Сусідні вузли&lt;/b&gt;&lt;br&gt;HTTP P2P (5002, 5003)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="580" y="40" width="170" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="mempool" value="&lt;b&gt;mempool.py&lt;/b&gt;&lt;br&gt;4 перевірки, відбір за fee" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="170" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="blockchain" value="&lt;b&gt;blockchain.py&lt;/b&gt;&lt;br&gt;Ланцюг, валідація, складність,&lt;br&gt;розв'язання форків, JSON" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="270" y="155" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="block" value="&lt;b&gt;block.py&lt;/b&gt;&lt;br&gt;BlockHeader, Block, PoW" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="580" y="160" width="170" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="tx" value="&lt;b&gt;transaction.py&lt;/b&gt;&lt;br&gt;Транзакції, Coinbase, підпис" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="120" y="290" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="merkle" value="&lt;b&gt;merkle.py&lt;/b&gt;&lt;br&gt;Корінь Меркла та SPV-докази" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="460" y="290" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="crypto" value="&lt;b&gt;crypto_utils.py&lt;/b&gt;&lt;br&gt;SHA-256, Ed25519, canonical_json" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#4d4d4d;" vertex="1" parent="1">
+          <mxGeometry x="275" y="400" width="230" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="cli" target="node" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="Gossip / Sync" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=classic;" edge="1" source="node" target="peers" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="node" target="blockchain" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="blockchain" target="mempool" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="blockchain" target="block" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="mempool" target="tx" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="blockchain" target="tx" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="block" target="merkle" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="blockchain" target="merkle" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="tx" target="crypto" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="merkle" target="crypto" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

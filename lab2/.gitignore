@@ -1,0 +1,8 @@
+.env
+out/
+cache/
+broadcast/
+lib/
+.venv/
+__pycache__/
+*.pyc

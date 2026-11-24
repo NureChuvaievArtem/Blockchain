@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390" font-family="Arial, Helvetica, sans-serif">
+  <rect width="880" height="390" fill="#ffffff"/>
+  <defs>
+    <marker id="arr3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <circle cx="35" cy="180" r="12" fill="#0f172a"/>
+  <g stroke="#1e293b" stroke-width="1.6">
+    <rect x="85" y="146" width="165" height="68" rx="10" fill="#e0f2fe"/>
+    <rect x="305" y="146" width="165" height="68" rx="10" fill="#fef9c3"/>
+    <rect x="530" y="44" width="175" height="68" rx="10" fill="#dcfce7"/>
+    <rect x="530" y="146" width="175" height="68" rx="10" fill="#f1f5f9"/>
+    <rect x="530" y="264" width="175" height="68" rx="10" fill="#fee2e2"/>
+    <rect x="760" y="146" width="100" height="68" rx="10" fill="#e2e8f0"/>
+  </g>
+
+  <g font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">
+    <text x="167" y="172">Active</text>
+    <text x="167" y="190" font-size="10.5" font-weight="normal">Поліс оплачено,</text>
+    <text x="167" y="204" font-size="10.5" font-weight="normal">резерв у пулі</text>
+
+    <text x="387" y="172">OracleReported</text>
+    <text x="387" y="190" font-size="10.5" font-weight="normal">Вікно оскарження</text>
+    <text x="387" y="204" font-size="10.5" font-weight="normal">(1 год)</text>
+
+    <text x="617" y="70">PaidOut</text>
+    <text x="617" y="88" font-size="10.5" font-weight="normal">Виплату нараховано</text>
+    <text x="617" y="102" font-size="10.5" font-weight="normal">(Pull Payment)</text>
+
+    <text x="617" y="172">Expired</text>
+    <text x="617" y="190" font-size="10.5" font-weight="normal">Рейс вчасно,</text>
+    <text x="617" y="204" font-size="10.5" font-weight="normal">резерв знято</text>
+
+    <text x="617" y="290">Disputed</text>
+    <text x="617" y="308" font-size="10.5" font-weight="normal">Очікує рішення</text>
+    <text x="617" y="322" font-size="10.5" font-weight="normal">арбітра</text>
+
+    <text x="810" y="185">Finalized</text>
+  </g>
+
+  <g stroke="#1e293b" stroke-width="1.5" fill="none" marker-end="url(#arr3)">
+    <line x1="47" y1="180" x2="85" y2="180"/>
+    <line x1="250" y1="180" x2="305" y2="180"/>
+    <path d="M 470 162 L 530 85"/>
+    <line x1="470" y1="180" x2="530" y2="180"/>
+    <path d="M 387 214 L 387 298 L 530 298"/>
+    <path d="M 617 264 L 617 214"/>
+    <path d="M 705 78 L 810 78 L 810 146"/>
+    <line x1="705" y1="180" x2="760" y2="180"/>
+  </g>
+
+  <g font-size="10.5" fill="#334155">
+    <text x="277" y="170" text-anchor="middle">кворум 2/3</text>
+    <text x="488" y="108" text-anchor="middle">delay &gt;= 60 хв</text>
+    <text x="500" y="172" text-anchor="middle">вчасно</text>
+    <text x="458" y="288" text-anchor="middle">openDispute() + застава</text>
+    <text x="665" y="242" text-anchor="middle">resolveDispute()</text>
+  </g>
+</svg>

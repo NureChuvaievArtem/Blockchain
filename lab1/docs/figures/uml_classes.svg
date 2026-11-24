@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="Arial, Helvetica, sans-serif">
+  <rect width="980" height="540" fill="#ffffff"/>
+
+  <!-- PolicyManager -->
+  <rect x="25" y="30" width="300" height="470" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="25" y="30" width="300" height="36" rx="6" fill="#1d4ed8"/>
+  <text x="175" y="53" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">PolicyManager</text>
+  <g font-size="11.5" fill="#0f172a">
+    <text x="38" y="85" font-weight="bold">Змінні стану:</text>
+    <text x="38" y="103">- pool: IInsurancePool</text>
+    <text x="38" y="119">- oracleRegistry: IFlightOracleRegistry</text>
+    <text x="38" y="135">- quoteSigner: address</text>
+    <text x="38" y="151">- policies: mapping(uint256 =&gt; Policy)</text>
+    <text x="38" y="167">- usedQuotes: mapping(bytes32 =&gt; bool)</text>
+    <text x="38" y="183">- nextPolicyId: uint256</text>
+    <line x1="25" y1="195" x2="325" y2="195" stroke="#93c5fd"/>
+    <text x="38" y="214" font-weight="bold">Функції та модифікатори:</text>
+    <text x="38" y="232">+ buyPolicy(flightId, payout, quote, sig)</text>
+    <text x="38" y="248">+ settlePolicy(policyId) [whenNotPaused]</text>
+    <text x="38" y="264">+ markExpired(policyId)</text>
+    <text x="38" y="280">+ getPolicies(offset, limit): Policy[]</text>
+    <text x="38" y="296">+ setQuoteSigner(signer) [onlyAdmin]</text>
+    <line x1="25" y1="308" x2="325" y2="308" stroke="#93c5fd"/>
+    <text x="38" y="327" font-weight="bold">Події та помилки:</text>
+    <text x="38" y="345">event PolicyCreated(id, holder, flightId)</text>
+    <text x="38" y="361">event PolicySettled(id, state, payout)</text>
+    <text x="38" y="377">error QuoteExpired() / InvalidSignature()</text>
+    <text x="38" y="393">error InvalidPolicyState()</text>
+    <line x1="25" y1="406" x2="325" y2="406" stroke="#93c5fd"/>
+    <text x="38" y="425" font-weight="bold">Ролі / Наслідування:</text>
+    <text x="38" y="443">AccessControl, Pausable, EIP712,</text>
+    <text x="38" y="459">ReentrancyGuard</text>
+  </g>
+
+  <!-- InsurancePool -->
+  <rect x="345" y="30" width="295" height="470" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+  <rect x="345" y="30" width="295" height="36" rx="6" fill="#15803d"/>
+  <text x="492" y="53" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">InsurancePool</text>
+  <g font-size="11.5" fill="#0f172a">
+    <text x="358" y="85" font-weight="bold">Змінні стану:</text>
+    <text x="358" y="103">- totalAssets: uint256</text>
+    <text x="358" y="119">- totalLockedCollateral: uint256</text>
+    <text x="358" y="135">- totalShares: uint256</text>
+    <text x="358" y="151">- lpShares: mapping(address =&gt; uint256)</text>
+    <text x="358" y="167">- pendingPayouts: mapping(address =&gt; uint256)</text>
+    <text x="358" y="183">- maxUtilizationBps: uint16 (8000)</text>
+    <line x1="345" y1="195" x2="640" y2="195" stroke="#86efac"/>
+    <text x="358" y="214" font-weight="bold">Функції та модифікатори:</text>
+    <text x="358" y="232">+ depositLiquidity() payable</text>
+    <text x="358" y="248">+ withdrawLiquidity(shares) [nonReentrant]</text>
+    <text x="358" y="264">+ lockCollateral(amount) [onlyPolicyMgr]</text>
+    <text x="358" y="280">+ releaseCollateral(amount) [onlyPolicyMgr]</text>
+    <text x="358" y="296">+ creditPayout(to, amount) [onlyPolicyMgr]</text>
+    <text x="358" y="312">+ claimPayout() [nonReentrant]</text>
+    <line x1="345" y1="324" x2="640" y2="324" stroke="#86efac"/>
+    <text x="358" y="343" font-weight="bold">Події та помилки:</text>
+    <text x="358" y="361">event LiquidityDeposited(lp, amount, shares)</text>
+    <text x="358" y="377">event PayoutCredited(holder, amount)</text>
+    <text x="358" y="393">event PayoutClaimed(holder, amount)</text>
+    <text x="358" y="409">error InsufficientPoolLiquidity()</text>
+    <text x="358" y="425">error UtilizationLimitExceeded()</text>
+    <line x1="345" y1="436" x2="640" y2="436" stroke="#86efac"/>
+    <text x="358" y="455" font-weight="bold">Ролі:</text>
+    <text x="358" y="473">POLICY_MANAGER_ROLE, ADMIN, PAUSER</text>
+  </g>
+
+  <!-- FlightOracleRegistry -->
+  <rect x="660" y="30" width="295" height="470" rx="6" fill="#fefce8" stroke="#a16207" stroke-width="1.8"/>
+  <rect x="660" y="30" width="295" height="36" rx="6" fill="#a16207"/>
+  <text x="807" y="53" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">FlightOracleRegistry</text>
+  <g font-size="11.5" fill="#0f172a">
+    <text x="673" y="85" font-weight="bold">Змінні стану:</text>
+    <text x="673" y="103">- quorum: uint8 (2 з 3 джерел)</text>
+    <text x="673" y="119">- challengeWindow: uint64 (3600 с)</text>
+    <text x="673" y="135">- flightReports: mapping(bytes32 =&gt; Report)</text>
+    <text x="673" y="151">- models: mapping(bytes32 =&gt; ModelMeta)</text>
+    <text x="673" y="167">- disputes: mapping(bytes32 =&gt; Dispute)</text>
+    <line x1="660" y1="180" x2="955" y2="180" stroke="#fde047"/>
+    <text x="673" y="199" font-weight="bold">Функції та модифікатори:</text>
+    <text x="673" y="217">+ submitObservation(flightId, delayMin)</text>
+    <text x="673" y="233">  [onlyRole(ORACLE_ROLE)]</text>
+    <text x="673" y="249">+ openDispute(flightId, evidenceCid) payable</text>
+    <text x="673" y="265">+ resolveDispute(flightId, delayed) [ARBITER]</text>
+    <text x="673" y="281">+ registerModel(ver, hash, cid) [ADMIN]</text>
+    <text x="673" y="297">+ isFlightFinalizedDelayed(id): (bool,bool)</text>
+    <line x1="660" y1="308" x2="955" y2="308" stroke="#fde047"/>
+    <text x="673" y="327" font-weight="bold">Події та помилки:</text>
+    <text x="673" y="345">event ObservationSubmitted(id, oracle, min)</text>
+    <text x="673" y="361">event DisputeOpened(flightId, challenger)</text>
+    <text x="673" y="377">event ModelRegistered(ver, modelHash)</text>
+    <text x="673" y="393">error ChallengeWindowActive()</text>
+    <text x="673" y="409">error DuplicateOracleVote()</text>
+    <line x1="660" y1="422" x2="955" y2="422" stroke="#fde047"/>
+    <text x="673" y="441" font-weight="bold">Ролі:</text>
+    <text x="673" y="459">ORACLE_ROLE, ARBITER_ROLE, ADMIN</text>
+  </g>
+</svg>

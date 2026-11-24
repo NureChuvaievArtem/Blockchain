@@ -1,0 +1,28 @@
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+
+# Node / Frontend
+node_modules/
+dist/
+
+# Foundry
+out/
+cache/
+broadcast/
+lab2/lib/
+
+# Runtime node data
+pz1/data/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

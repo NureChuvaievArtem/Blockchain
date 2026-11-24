@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" font-family="Arial, Helvetica, sans-serif">
+  <rect width="920" height="520" fill="#ffffff"/>
+  <rect x="175" y="22" width="570" height="475" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="460" y="48" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">Система параметричного страхування авіарейсів</text>
+
+  <!-- Actors Left -->
+  <g stroke="#1e293b" stroke-width="2" fill="none">
+    <circle cx="75" cy="115" r="14"/><line x1="75" y1="129" x2="75" y2="165"/><line x1="53" y1="142" x2="97" y2="142"/><line x1="75" y1="165" x2="57" y2="192"/><line x1="75" y1="165" x2="93" y2="192"/>
+    <circle cx="75" cy="340" r="14"/><line x1="75" y1="354" x2="75" y2="390"/><line x1="53" y1="367" x2="97" y2="367"/><line x1="75" y1="390" x2="57" y2="417"/><line x1="75" y1="390" x2="93" y2="417"/>
+  </g>
+  <text x="75" y="212" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">Клієнт (Страхувальник)</text>
+  <text x="75" y="437" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">Інвестор пулу (LP)</text>
+
+  <!-- Actors Right -->
+  <g stroke="#1e293b" stroke-width="2" fill="none">
+    <circle cx="845" cy="145" r="14"/><line x1="845" y1="159" x2="845" y2="195"/><line x1="823" y1="172" x2="867" y2="172"/><line x1="845" y1="195" x2="827" y2="222"/><line x1="845" y1="195" x2="863" y2="222"/>
+    <circle cx="845" cy="345" r="14"/><line x1="845" y1="359" x2="845" y2="395"/><line x1="823" y1="372" x2="867" y2="372"/><line x1="845" y1="395" x2="827" y2="422"/><line x1="845" y1="395" x2="863" y2="422"/>
+  </g>
+  <text x="845" y="242" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">Сервіс-оракул та ML</text>
+  <text x="845" y="442" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">Адміністратор / Арбітр</text>
+
+  <!-- Use cases (Left column: cx=315, rx=125 -> 190..440; Right column: cx=605, rx=125 -> 480..730) -->
+  <g fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6">
+    <ellipse cx="315" cy="95" rx="125" ry="22"/>
+    <ellipse cx="315" cy="155" rx="125" ry="22"/>
+    <ellipse cx="315" cy="215" rx="125" ry="22"/>
+    <ellipse cx="315" cy="275" rx="125" ry="22"/>
+    <ellipse cx="315" cy="350" rx="125" ry="22"/>
+    <ellipse cx="315" cy="410" rx="125" ry="22"/>
+
+    <ellipse cx="605" cy="125" rx="125" ry="22"/>
+    <ellipse cx="605" cy="195" rx="125" ry="22"/>
+    <ellipse cx="605" cy="285" rx="125" ry="22"/>
+    <ellipse cx="605" cy="365" rx="125" ry="22"/>
+    <ellipse cx="605" cy="435" rx="125" ry="22"/>
+  </g>
+  <g font-size="11.5" fill="#0f172a" text-anchor="middle">
+    <text x="315" y="99">Отримати ML-котирування</text>
+    <text x="315" y="159">Придбати страховий поліс</text>
+    <text x="315" y="219">Отримати виплату (Claim)</text>
+    <text x="315" y="279">Оскаржити подію (Dispute)</text>
+    <text x="315" y="354">Внести ліквідність у пул</text>
+    <text x="315" y="414">Вивести частку та дохід</text>
+
+    <text x="605" y="129">Підписати котирування (EIP-712)</text>
+    <text x="605" y="199">Подати статус рейсу в оракул</text>
+    <text x="605" y="289">Зареєструвати хеш моделі ML</text>
+    <text x="605" y="369">Розглянути спір (Resolve)</text>
+    <text x="605" y="439">Аварійна пауза / ліміти пулу</text>
+  </g>
+
+  <!-- Associations -->
+  <g stroke="#475569" stroke-width="1.3">
+    <line x1="108" y1="145" x2="190" y2="95"/>
+    <line x1="108" y1="150" x2="190" y2="155"/>
+    <line x1="108" y1="155" x2="190" y2="215"/>
+    <line x1="108" y1="160" x2="190" y2="275"/>
+    <line x1="108" y1="365" x2="190" y2="350"/>
+    <line x1="108" y1="375" x2="190" y2="410"/>
+
+    <line x1="812" y1="168" x2="730" y2="125"/>
+    <line x1="812" y1="175" x2="730" y2="195"/>
+    <line x1="812" y1="185" x2="730" y2="285"/>
+    <line x1="812" y1="355" x2="730" y2="285"/>
+    <line x1="812" y1="365" x2="730" y2="365"/>
+    <line x1="812" y1="375" x2="730" y2="435"/>
+  </g>
+</svg>

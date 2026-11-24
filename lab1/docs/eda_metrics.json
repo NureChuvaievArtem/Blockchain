@@ -1,0 +1,31 @@
+{
+  "total_rows": 336776,
+  "total_cols": 19,
+  "clean_rows": 327346,
+  "cancelled_missing_arr_delay": 9430,
+  "pos_count": 28317,
+  "neg_count": 299029,
+  "pos_rate_pct": 8.65,
+  "arr_delay_median": -5.0,
+  "arr_delay_p95": 91.0,
+  "arr_delay_max": 1272.0,
+  "train_rows": 244737,
+  "test_rows": 82609,
+  "test_pos_rate_pct": 6.59,
+  "baseline_freq": {
+    "roc_auc": 0.6788,
+    "pr_auc": 0.1271,
+    "brier": 0.0609,
+    "f1_at_015": 0.195,
+    "precision_at_015": 0.1347,
+    "recall_at_015": 0.3529
+  },
+  "baseline_logreg": {
+    "roc_auc": 0.6723,
+    "pr_auc": 0.1276,
+    "brier": 0.2197,
+    "f1_at_050": 0.1775,
+    "precision_at_050": 0.1031,
+    "recall_at_050": 0.6373
+  }
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 290" width="960" height="290" font-family="Arial, Helvetica, sans-serif">
+  <rect width="960" height="290" fill="#ffffff"/>
+  <defs>
+    <marker id="arr5" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <g stroke="#1e293b" stroke-width="1.5">
+    <rect x="20" y="75" width="130" height="110" rx="8" fill="#f1f5f9"/>
+    <rect x="175" y="75" width="145" height="110" rx="8" fill="#fef9c3"/>
+    <rect x="345" y="75" width="145" height="110" rx="8" fill="#e0f2fe"/>
+    <rect x="515" y="75" width="145" height="110" rx="8" fill="#dcfce7"/>
+    <rect x="685" y="75" width="125" height="110" rx="8" fill="#fae8ff"/>
+    <rect x="835" y="75" width="110" height="110" rx="8" fill="#dbeafe"/>
+  </g>
+  <g text-anchor="middle" fill="#0f172a">
+    <text x="85" y="108" font-size="12" font-weight="bold">1. Сирі дані</text>
+    <text x="85" y="128" font-size="10.5">nycflights13 /</text>
+    <text x="85" y="144" font-size="10.5">OpenSky API</text>
+    <text x="85" y="160" font-size="10.5">(336 776 рейсів)</text>
+
+    <text x="247" y="108" font-size="12" font-weight="bold">2. Очистка й ознаки</text>
+    <text x="247" y="128" font-size="10.5">Лише до покупки</text>
+    <text x="247" y="144" font-size="10.5">(без dep_delay),</text>
+    <text x="247" y="160" font-size="10.5">часовий поділ 1-9/10-12</text>
+
+    <text x="417" y="108" font-size="12" font-weight="bold">3. Моделі та</text>
+    <text x="417" y="124" font-size="12" font-weight="bold">калібрування</text>
+    <text x="417" y="144" font-size="10.5">Freq, LogReg, LightGBM</text>
+    <text x="417" y="160" font-size="10.5">+ Isotonic Calibration</text>
+
+    <text x="587" y="108" font-size="12" font-weight="bold">4. Аудит у ланцюгу</text>
+    <text x="587" y="128" font-size="10.5">SHA-256 modelHash</text>
+    <text x="587" y="144" font-size="10.5">та IPFS CID -&gt;</text>
+    <text x="587" y="160" font-size="10.5">FlightOracleRegistry</text>
+
+    <text x="747" y="108" font-size="12" font-weight="bold">5. Котирування</text>
+    <text x="747" y="128" font-size="10.5">P = p*L*(1+m)</text>
+    <text x="747" y="144" font-size="10.5">+ підпис EIP-712</text>
+    <text x="747" y="160" font-size="10.5">(deadline 10 хв)</text>
+
+    <text x="890" y="108" font-size="12" font-weight="bold">6. Контракт</text>
+    <text x="890" y="128" font-size="10.5">PolicyManager</text>
+    <text x="890" y="144" font-size="10.5">.buyPolicy()</text>
+    <text x="890" y="160" font-size="10.5">перевіряє підпис</text>
+  </g>
+  <g stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr5)">
+    <line x1="150" y1="130" x2="175" y2="130"/>
+    <line x1="320" y1="130" x2="345" y2="130"/>
+    <line x1="490" y1="130" x2="515" y2="130"/>
+    <line x1="660" y1="130" x2="685" y2="130"/>
+    <line x1="810" y1="130" x2="835" y2="130"/>
+  </g>
+  <text x="480" y="38" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Конвеєр машинного навчання: від сирих даних до виклику смарт-контракту</text>
+</svg>

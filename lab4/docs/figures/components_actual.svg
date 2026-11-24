@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" width="940" height="420" font-family="Arial, Helvetica, sans-serif">
+  <rect width="940" height="420" fill="#ffffff"/>
+  <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#334155"/></marker></defs>
+  <rect x="20" y="20" width="245" height="380" rx="8" fill="#f8fafc" stroke="#64748b" stroke-dasharray="5,4"/>
+  <rect x="295" y="20" width="320" height="380" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-dasharray="5,4"/>
+  <rect x="645" y="20" width="275" height="380" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-dasharray="5,4"/>
+  <g font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">
+    <text x="142" y="45">Frontend (localhost:5174)</text>
+    <text x="455" y="45">Python Backend (:8000)</text>
+    <text x="782" y="45">Ethereum Sepolia</text>
+  </g>
+  <g stroke="#1e293b" stroke-width="1.4">
+    <rect x="42" y="80" width="200" height="75" rx="6" fill="#e0f2fe"/>
+    <rect x="42" y="200" width="200" height="70" rx="6" fill="#e0f2fe"/>
+    <rect x="320" y="75" width="270" height="70" rx="6" fill="#fef08a"/>
+    <rect x="320" y="175" width="270" height="75" rx="6" fill="#fef08a"/>
+    <rect x="320" y="280" width="270" height="80" rx="6" fill="#dcfce7"/>
+    <rect x="670" y="80" width="225" height="75" rx="6" fill="#dbeafe"/>
+    <rect x="670" y="190" width="225" height="75" rx="6" fill="#dbeafe"/>
+    <rect x="670" y="300" width="225" height="75" rx="6" fill="#dbeafe"/>
+  </g>
+  <g text-anchor="middle" fill="#0f172a" font-size="11.5">
+    <text x="142" y="110" font-weight="bold">React + TypeScript dApp</text>
+    <text x="142" y="130" font-size="10.5">Клієнт, LP/Адмін, Аудит, SHA-256</text>
+    <text x="142" y="230" font-weight="bold">MetaMask (ethers v6)</text>
+    <text x="142" y="248" font-size="10.5">Підпис tx buyPolicy / claimPayout</text>
+    <text x="455" y="103" font-weight="bold">FastAPI (/api/quote, /audit)</text>
+    <text x="455" y="123" font-size="10.5">EIP-712 підпис, перевірка SHA-256</text>
+    <text x="455" y="205" font-weight="bold">ML Model (model_v2.joblib)</text>
+    <text x="455" y="225" font-size="10.5">LightGBM + Isotonic + пояснення</text>
+    <text x="455" y="312" font-weight="bold">OracleRelayer + SQLite</text>
+    <text x="455" y="332" font-size="10.5">Ідемпотентність, retry, журнал</text>
+    <text x="782" y="112" font-weight="bold">PolicyManager (0x669f...)</text>
+    <text x="782" y="130" font-size="10.5">EIP-712 + стани Policy</text>
+    <text x="782" y="222" font-weight="bold">InsurancePool (0x7468...)</text>
+    <text x="782" y="240" font-size="10.5">Ліквідність LP та Pull Payments</text>
+    <text x="782" y="332" font-weight="bold">FlightOracleRegistry (0x963e...)</text>
+    <text x="782" y="350" font-size="10.5">Кворум 2/3, хеш моделі, події</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#a1)">
+    <line x1="242" y1="115" x2="320" y2="110"/>
+    <line x1="142" y1="155" x2="142" y2="200"/>
+    <line x1="455" y1="145" x2="455" y2="175"/>
+    <line x1="455" y1="250" x2="455" y2="280"/>
+    <line x1="242" y1="235" x2="670" y2="120"/>
+    <line x1="590" y1="320" x2="670" y2="338"/>
+    <line x1="670" y1="315" x2="590" y2="130"/>
+  </g>
+</svg>

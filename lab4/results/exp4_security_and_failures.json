@@ -1,0 +1,51 @@
+{
+  "attacks": [
+    {
+      "attack": "Unauthorized registerModel (AccessControl)",
+      "blocked": true,
+      "detail": "TX reverted: 2e4a0c80267c6e5d6aa8ab1486ee53aaa3dd580916999b1a695b79d2bab638f4"
+    },
+    {
+      "attack": "Forged EIP-712 quote signer",
+      "blocked": true,
+      "detail": "TX reverted: b2abb8b0cb7961e7636d20c7a7d7a83a44b2643f4ace343ef2d545e1124773c3"
+    },
+    {
+      "attack": "EIP-712 quote replay (QuoteAlreadyUsed)",
+      "blocked": true,
+      "detail": "TX reverted: a932142f2909d3bc55fc98843e7bf8443703d4ea7e5f3a34613205318ec06f9a"
+    },
+    {
+      "attack": "Duplicate oracle vote (DuplicateOracleVote)",
+      "blocked": true,
+      "detail": "TX reverted: bc6dfae0f43d8328431f9f9817505c3ff65421d3858ada26582a93fb7b9b6d7f"
+    },
+    {
+      "attack": "Tampered ML artifact upload (SHA-256 mismatch)",
+      "blocked": true,
+      "detail": "integrity_valid=False, sha256=0xb98881375105e275..."
+    },
+    {
+      "attack": "Anomalous API input injection (negative distance / payout=999)",
+      "blocked": true,
+      "detail": "HTTP 422"
+    }
+  ],
+  "failure_modes": [
+    {
+      "scenario": "Blockchain RPC / Storage graceful handling",
+      "survived_without_crash": true,
+      "detail": "HTTP 200, source=sepolia_rpc"
+    },
+    {
+      "scenario": "OracleRelayer transient RPC outage + retry + SQLite durability",
+      "survived_without_crash": true,
+      "detail": "status=submitted, attempts=3, logs_saved=3"
+    },
+    {
+      "scenario": "Missing ML artifact file fallback_rule",
+      "survived_without_crash": true,
+      "detail": "p_fallback=0.13, factor=fallback_rule"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<mxfile host="Electron" agent="Antigravity" version="24.0.0">
+  <diagram id="contracts-arch" name="Contracts Architecture">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="500" math="0" shadow="0" background="#ffffff" adaptiveColors="auto">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="dapp" value="&lt;b&gt;React dApp (ethers v6 + MetaMask)&lt;/b&gt;&lt;br&gt;Creator / Backer / Moderator UI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="260" y="30" width="280" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="reg" value="&lt;b&gt;CreatorRegistry&lt;/b&gt;&lt;br&gt;AccessControl (Admin, Moderator, Creator)&lt;br&gt;Pausable, Paginated getCreators()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="170" width="230" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="plat" value="&lt;b&gt;CrowdfundingPlatform&lt;/b&gt;&lt;br&gt;ReentrancyGuard, Pausable, AccessControl&lt;br&gt;Pull-payments, ETH escrow, getCampaigns()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="300" y="170" width="250" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="tok" value="&lt;b&gt;RewardToken (ERC-20)&lt;/b&gt;&lt;br&gt;CFW Token, MINTER_ROLE, Pausable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="580" y="170" width="210" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="applyAsCreator / verifyCreator" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="dapp" target="reg" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="createCampaign / contribute / claim" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="dapp" target="plat" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="balanceOf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="dapp" target="tok" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="ICreatorRegistry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="plat" target="reg" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="IRewardToken.mint()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" source="plat" target="tok" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

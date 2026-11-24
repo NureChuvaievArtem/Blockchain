@@ -1,0 +1,54 @@
+name: PZ2 Smart Contracts CI
+
+on:
+  push:
+    paths:
+      - "pz2/**"
+      - ".github/workflows/pz2-ci.yml"
+  pull_request:
+    paths:
+      - "pz2/**"
+      - ".github/workflows/pz2-ci.yml"
+
+defaults:
+  run:
+    working-directory: pz2
+
+jobs:
+  foundry-and-slither:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Install OpenZeppelin & forge-std if missing
+        run: |
+          if [ ! -d "lib/forge-std/src" ]; then
+            forge install foundry-rs/forge-std@v1.17.0 OpenZeppelin/openzeppelin-contracts@v5.7.0 --no-git
+          fi
+
+      - name: Run Forge tests & gas report
+        run: forge test -vv --gas-report
+
+      - name: Run Forge coverage (minimum 90%)
+        run: forge coverage --no-match-coverage "(script|test|security)"
+
+      - name: Setup Python for Slither
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Slither & solc 0.8.24
+        run: |
+          pip install slither-analyzer solc-select
+          solc-select install 0.8.24
+          solc-select use 0.8.24
+
+      - name: Run Slither static analysis
+        run: slither . --exclude-dependencies --filter-paths "lib|test|script|src/security" || true

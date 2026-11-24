@@ -1,0 +1,164 @@
+{
+  "seed": 42,
+  "train_rows": 188971,
+  "val_rows": 55766,
+  "test_rows": 82609,
+  "test_pos_rate": 0.0659,
+  "best_lgbm_params": {
+    "num_leaves": 31,
+    "max_depth": 6,
+    "learning_rate": 0.05,
+    "n_estimators": 250
+  },
+  "tuning_grid": [
+    {
+      "num_leaves": 15,
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "n_estimators": 200,
+      "train_roc_auc": 0.8071,
+      "val_roc_auc": 0.7733,
+      "val_brier": 0.0585
+    },
+    {
+      "num_leaves": 31,
+      "max_depth": 6,
+      "learning_rate": 0.05,
+      "n_estimators": 250,
+      "train_roc_auc": 0.8304,
+      "val_roc_auc": 0.7777,
+      "val_brier": 0.0577
+    },
+    {
+      "num_leaves": 63,
+      "max_depth": 8,
+      "learning_rate": 0.05,
+      "n_estimators": 250,
+      "train_roc_auc": 0.8562,
+      "val_roc_auc": 0.776,
+      "val_brier": 0.0581
+    },
+    {
+      "num_leaves": 31,
+      "max_depth": 6,
+      "learning_rate": 0.08,
+      "n_estimators": 300,
+      "train_roc_auc": 0.848,
+      "val_roc_auc": 0.7768,
+      "val_brier": 0.0586
+    },
+    {
+      "num_leaves": 127,
+      "max_depth": 10,
+      "learning_rate": 0.05,
+      "n_estimators": 250,
+      "train_roc_auc": 0.8855,
+      "val_roc_auc": 0.7755,
+      "val_brier": 0.0582
+    }
+  ],
+  "models": [
+    {
+      "model": "Baseline (Hist Freq)",
+      "roc_auc": 0.6788,
+      "pr_auc": 0.1271,
+      "brier": 0.0609,
+      "f1_at_015": 0.195,
+      "log_loss": 0.2352,
+      "train_time_s": 0.03,
+      "infer_ms_per_row": 0.0001,
+      "size_kb": 12.0,
+      "roc_auc_ci95": [
+        0.6718,
+        0.6854
+      ],
+      "pr_auc_ci95": [
+        0.1213,
+        0.1332
+      ],
+      "brier_ci95": [
+        0.0598,
+        0.0623
+      ]
+    },
+    {
+      "model": "LogisticRegression",
+      "roc_auc": 0.7415,
+      "pr_auc": 0.189,
+      "brier": 0.0588,
+      "f1_at_015": 0.2599,
+      "log_loss": 0.2239,
+      "train_time_s": 0.83,
+      "infer_ms_per_row": 0.0005,
+      "size_kb": 5.2,
+      "roc_auc_ci95": [
+        0.734,
+        0.7487
+      ],
+      "pr_auc_ci95": [
+        0.18,
+        0.1989
+      ],
+      "brier_ci95": [
+        0.0577,
+        0.0601
+      ]
+    },
+    {
+      "model": "LightGBM + Isotonic",
+      "roc_auc": 0.7333,
+      "pr_auc": 0.1793,
+      "brier": 0.0584,
+      "f1_at_015": 0.2168,
+      "log_loss": 0.2238,
+      "train_time_s": 0.79,
+      "infer_ms_per_row": 0.0016,
+      "size_kb": 884.7,
+      "roc_auc_ci95": [
+        0.7266,
+        0.7408
+      ],
+      "pr_auc_ci95": [
+        0.1712,
+        0.1881
+      ],
+      "brier_ci95": [
+        0.0571,
+        0.0599
+      ]
+    },
+    {
+      "model": "MLP (64-32) + Isotonic",
+      "roc_auc": 0.7005,
+      "pr_auc": 0.1371,
+      "brier": 0.0606,
+      "f1_at_015": 0.2064,
+      "log_loss": 0.2299,
+      "train_time_s": 10.38,
+      "infer_ms_per_row": 0.0007,
+      "size_kb": 154.4,
+      "roc_auc_ci95": [
+        0.6927,
+        0.7077
+      ],
+      "pr_auc_ci95": [
+        0.1312,
+        0.1431
+      ],
+      "brier_ci95": [
+        0.0593,
+        0.0621
+      ]
+    }
+  ],
+  "drift_psi": {
+    "distance": 0.0033,
+    "temp": 0.4992,
+    "wind_speed": 0.024,
+    "precip": 0.0,
+    "visib": 0.0001,
+    "hourly_congestion": 0.0574
+  },
+  "model_sha256": "0xe86bc9e33259bf231e0ffaddaa9cb5c1bffcbaf91a69ccd01a1e9dd46f934412",
+  "model_version": "v2.0.0-lgbm"
+}
